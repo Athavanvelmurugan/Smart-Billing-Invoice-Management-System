@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: Smart-Billing-Invoice-Management-System
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartbillinginvoiceMangementsystem
+    username: postgres
+    password: Athavan4ever
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23liNy8oO6SA6xhrlk
+            client-secret: f94803b3ad626b6fcda877d2f307b88b75a0d71e
+            scope:
+              - read:user
+              - user:email
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: athigabgm@gmail.com
+    password: vsbnxotbqisvicdt
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  elasticsearch:
+    uris: https://localhost:9200
+    username: elastic
+    password: changeme
